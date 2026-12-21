@@ -21,7 +21,7 @@ export const site = {
   locale: "Ninh Bình",
   /** Thời điểm đếm ngược (ISO). Đổi theo ngày lễ của bạn. */
   countdownTarget: "2027-01-17T10:30:00+07:00",
-  musicUrl: "", // ví dụ: "/music/wedding.mp3" — để trống thì nút nhạc chỉ toggle UI
+  musicUrl: "/music/Westlife-MyLove.mp3", // ví dụ: "/music/wedding.mp3" — để trống thì nút nhạc chỉ toggle UI
 };
 
 export const images = {

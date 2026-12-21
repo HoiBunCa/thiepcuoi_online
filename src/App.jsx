@@ -24,20 +24,41 @@ export default function App() {
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio || !site.musicUrl) return;
-    if (musicOn) {
+    if (!audio) return undefined;
+
+    const onPlay = () => setMusicOn(true);
+    const onPause = () => setMusicOn(false);
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("pause", onPause);
+
+    // Browsers block audible autoplay until the first user gesture.
+    audio.play().catch(() => {});
+    const events = ["pointerdown", "keydown", "touchend"];
+    const startOnGesture = (e) => {
+      events.forEach((name) => window.removeEventListener(name, startOnGesture));
+      if (e.target.closest?.("[data-music-toggle]")) return;
+      if (audio.paused) audio.play().catch(() => {});
+    };
+    events.forEach((name) => window.addEventListener(name, startOnGesture));
+
+    return () => {
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("pause", onPause);
+      events.forEach((name) => window.removeEventListener(name, startOnGesture));
+    };
+  }, []);
+
+  function toggleMusic() {
+    const audio = audioRef.current;
+    if (!audio) {
+      setMusicOn((v) => !v);
+      return;
+    }
+    if (audio.paused) {
       audio.play().catch(() => setMusicOn(false));
     } else {
       audio.pause();
     }
-  }, [musicOn]);
-
-  function toggleMusic() {
-    if (!site.musicUrl) {
-      setMusicOn((v) => !v);
-      return;
-    }
-    setMusicOn((v) => !v);
   }
 
   return (
@@ -75,7 +96,7 @@ export default function App() {
       <GiftModal open={giftOpen} onClose={() => setGiftOpen(false)} />
 
       {site.musicUrl ? (
-        <audio ref={audioRef} src={site.musicUrl} loop preload="none" />
+        <audio ref={audioRef} src={site.musicUrl} loop preload="auto" />
       ) : null}
     </>
   );

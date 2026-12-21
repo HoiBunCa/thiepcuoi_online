@@ -65,6 +65,7 @@ export default function Nav({
             className="icon-btn"
             aria-label="Phát/Tắt nhạc"
             aria-pressed={musicOn}
+            data-music-toggle
             onClick={onToggleMusic}
           >
             <IconMusic />

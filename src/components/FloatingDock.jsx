@@ -18,6 +18,7 @@ export default function FloatingDock({ musicOn, onToggleMusic, onOpenGift }) {
         className="icon-btn"
         aria-label="Phát/Tắt nhạc"
         aria-pressed={musicOn}
+        data-music-toggle
         onClick={onToggleMusic}
       >
         <IconMusic />
