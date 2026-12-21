@@ -1,0 +1,77 @@
+import { useEffect, useState } from "react";
+import { giftBoxes } from "../data/content";
+import { IconClose } from "./Icons";
+
+export default function GiftModal({ open, onClose }) {
+  const [copied, setCopied] = useState("");
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open, onClose]);
+
+  async function copyNumber(number) {
+    try {
+      await navigator.clipboard.writeText(number);
+      setCopied(number);
+      setTimeout(() => setCopied(""), 2000);
+    } catch {
+      setCopied("");
+    }
+  }
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="modal-backdrop open"
+      role="presentation"
+      onClick={onClose}
+    >
+      <div
+        className="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gift-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="modal-head">
+          <h2 id="gift-modal-title">Hộp Mừng Cưới</h2>
+          <button type="button" className="icon-btn" aria-label="Đóng" onClick={onClose}>
+            <IconClose />
+          </button>
+        </div>
+        <p className="modal-intro">
+          Sự hiện diện và lời chúc phúc của bạn là món quà quý giá nhất đối với
+          chúng mình. Nếu bạn ở xa muốn gửi gắm chút tấm lòng, chúng mình xin
+          trân trọng đón nhận.
+        </p>
+        {giftBoxes.map((box) => (
+          <div className="gift-card" key={box.accountNumber}>
+            <p className="label">{box.label}</p>
+            <p className="bank">Ngân hàng: {box.bank}</p>
+            <p className="name">{box.accountName}</p>
+            <div className="number-row">
+              <span className="number">{box.accountNumber}</span>
+              <button
+                type="button"
+                className="copy-btn"
+                onClick={() => copyNumber(box.accountNumber)}
+              >
+                {copied === box.accountNumber ? "Đã copy" : "Sao chép"}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

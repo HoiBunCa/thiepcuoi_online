@@ -1,0 +1,222 @@
+/**
+ * ============================================================
+ *  CẤU HÌNH NỘI DUNG THIỆP CƯỚI
+ *  Sửa file này để đổi tên, ngày, địa điểm, lời giới thiệu...
+ *  Ảnh: thay URL bên dưới, hoặc bỏ ảnh vào /public/images/
+ *       rồi dùng đường dẫn dạng "/images/ten-file.jpg"
+ * ============================================================
+ */
+
+const img = (id, w = 800, h = 1000) =>
+  `https://picsum.photos/seed/${id}/${w}/${h}`;
+
+export const site = {
+  title: "Hùng & Trang — Wedding",
+  monogram: "H K",
+  groomName: "Đinh Hùng",
+  brideName: "Kiều Trang",
+  coupleDisplay: "Đinh Hùng & Kiều Trang",
+  preamble: "Trân trọng báo tin lễ thành hôn",
+  dateDisplay: "16 – 17 . 01 . 2027",
+  locale: "Ninh Bình",
+  /** Thời điểm đếm ngược (ISO). Đổi theo ngày lễ của bạn. */
+  countdownTarget: "2027-01-17T10:30:00+07:00",
+  musicUrl: "", // ví dụ: "/music/wedding.mp3" — để trống thì nút nhạc chỉ toggle UI
+};
+
+export const images = {
+  /** Hero carousel (ảnh mở đầu) */
+  hero: [
+    "/images/QUY06517.jpg",
+    "/images/QUY07312.jpg",
+    "/images/QUY07646.jpg",
+    "/images/QUY07875.jpg",
+  ],
+  groom: "/images/QUY07001.jpg",
+  bride: "/images/QUY06313.jpg",
+  story: [
+    img("story-meet", 480, 640),
+    img("story-together", 480, 640),
+    img("story-propose", 480, 640),
+    img("story-home", 480, 640),
+  ],
+  footer: img("footer-couple", 1200, 700),
+  /** Album — category: candle | hydrangea | minimal | classic */
+  album: Array.from({ length: 24 }, (_, i) => {
+    const cats = ["hydrangea", "candle", "minimal", "classic"];
+    return {
+      id: i + 1,
+      src: img(`album-${i + 1}`, 600, 800),
+      category: cats[i % cats.length],
+      alt: `Ảnh cưới ${i + 1}`,
+    };
+  }),
+};
+
+export const family = {
+  groom: {
+    title: "Nhà Trai",
+    father: "Ông Đinh Văn Hiên",
+    mother: "Bà Đinh Thị Thắm",
+    location: "Hoa Lư - Ninh Bình",
+  },
+  bride: {
+    title: "Nhà Gái",
+    father: "Ông Lê Xuân Năng",
+    mother: "Bà Nguyễn Thị Loan",
+    location: "Bình Lục, Hà Nam",
+  },
+};
+
+export const coupleBios = {
+  groom: {
+    role: "Chú rể",
+    name: "Đinh Hùng",
+    bio: "Chàng trai Ninh Bình điềm đạm, chân thành và luôn dành trọn sự ấm áp cho gia đình. Với Đinh Hùng, hạnh phúc giản dị là được cùng người thương đi qua từng mùa bình yên phía trước.",
+  },
+  bride: {
+    role: "Cô dâu",
+    name: "Kiều Trang",
+    bio: "Cô gái dịu dàng đến từ Hà Nam, mang nét ấm áp trong nụ cười và sự tinh tế trong từng khoảnh khắc nhỏ. Kiều Trang tin rằng mọi chuyến đi đều trở nên trọn vẹn hơn khi có người đồng hành đúng nhịp.",
+  },
+};
+
+export const story = {
+  heading: "Chuyện Tình Yêu",
+  subtitle:
+    "Những cột mốc giản dị đã đưa hai trái tim đến cùng một mái nhà",
+  items: [
+    {
+      label: "Khởi đầu",
+      title: "Lần đầu gặp gỡ",
+      body: "Từ một lần gặp gỡ tình cờ nhưng đầy duyên nợ, hai con người ở hai vùng đất khác nhau đã dần tìm thấy sự đồng điệu trong từng câu chuyện nhỏ mỗi ngày.",
+      heart: false,
+    },
+    {
+      label: "Đồng hành",
+      title: "Những tháng ngày bên nhau",
+      body: "Không cần những lời hứa hoa mỹ, tình yêu cứ thế lớn lên từ sự lắng nghe, thấu hiểu và những buổi chiều bình yên cùng nhau bước qua bao chặng đường.",
+      heart: false,
+    },
+    {
+      label: "Lời hẹn ước",
+      title: "Khoảnh khắc cầu hôn",
+      body: "Giữa không gian ấm áp và ánh mắt tràn đầy tin yêu, cái gật đầu hạnh phúc đã biến tình yêu của đôi mình thành một lời hẹn ước gắn bó dài lâu.",
+      heart: false,
+    },
+    {
+      label: "Tháng 12, 2026",
+      title: "Về chung một nhà",
+      body: "Sau hành trình yêu thương và chờ đợi, ngày 12 – 13 tháng 12 năm 2026 chính thức mở ra chương mới rạng rỡ của Đinh Hùng & Kiều Trang bên sự chúc phúc của hai gia đình.",
+      heart: true,
+    },
+  ],
+};
+
+export const albumFilters = [
+  { id: "all", label: "Tất cả" },
+  { id: "candle", label: "Ánh nến & Lụa" },
+  { id: "hydrangea", label: "Vòm hoa Cẩm tú" },
+  { id: "minimal", label: "Tối giản Tinh khôi" },
+  { id: "classic", label: "Đại sảnh Cổ điển" },
+];
+
+export const events = {
+  heading: "Sự Kiện Cưới",
+  subtitle:
+    "Sự hiện diện của Quý vị là niềm vinh hạnh lớn cho gia đình chúng tôi",
+  calendar: {
+    monthLabel: "Tháng 1",
+    yearLabel: "2027 · Năm Đinh Mùi",
+    year: 2027,
+    month: 0, // 0-indexed (tháng 1)
+    highlightDays: [16, 17],
+  },
+  list: [
+    {
+      id: "vu-quy",
+      side: "Nhà Gái · Quảng Ninh",
+      title: "Lễ Vu Quy & Tiệc Cưới Nhà Gái",
+      time: "10:30 · Thứ Bảy, 12/12/2026",
+      lunar: "(Tức ngày 04 tháng 11 năm Bính Ngọ)",
+      address:
+        "Nhà hàng Việt Nam — Đường Hoàng Quốc Việt - Phường Bãi Cháy - Tỉnh Quảng Ninh",
+      mapUrl: "https://maps.google.com/?q=Bai+Chay+Ha+Long",
+    },
+    {
+      id: "com-than-mat",
+      side: "Nhà Trai · Hưng Yên",
+      title: "Bữa Cơm Thân Mật — Nhà Trai",
+      time: "16:30 · Thứ Bảy, 12/12/2026",
+      lunar: "(Tức ngày 04 tháng 11 năm Bính Ngọ)",
+      address:
+        "Tư gia Nhà trai — Nhà văn hoá thôn Phán Thuỷ - Xã Hiệp Cường - Tỉnh Hưng Yên",
+      mapUrl: "https://maps.google.com/?q=Hiep+Cuong+Hung+Yen",
+    },
+    {
+      id: "thanh-hon",
+      side: "Nhà Trai · Hưng Yên",
+      title: "Lễ Thành Hôn",
+      time: "11:30 · Chủ Nhật, 13/12/2026",
+      lunar: "(Tức ngày 05 tháng 11 năm Bính Ngọ)",
+      address:
+        "Tư gia Nhà trai — Nhà văn hoá thôn Phán Thuỷ - Xã Hiệp Cường - Tỉnh Hưng Yên",
+      mapUrl: "https://maps.google.com/?q=Hiep+Cuong+Hung+Yen",
+    },
+  ],
+};
+
+export const giftBoxes = [
+  {
+    label: "Mừng cưới đến Chú Rể",
+    bank: "TPBank",
+    accountName: "ĐÀO Đinh Hùng",
+    accountNumber: "01874475901",
+  },
+  {
+    label: "Mừng cưới đến Cô Dâu",
+    bank: "BIDV",
+    accountName: "NGUYỄN Kiều Trang",
+    accountNumber: "8844286206",
+  },
+];
+
+export const guestbook = {
+  heading: "Sổ Lưu Bút & Tham Dự",
+  subtitle:
+    "Một lời chúc hay một lời hẹn góp mặt đều làm ngày vui thêm trọn vẹn",
+  wishChips: [
+    "Chúc hai bạn trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau!",
+    "Chúc mừng ngày trọng đại của Đinh Hùng & Kiều Trang! Chúc gia đình nhỏ luôn rộn rã tiếng cười.",
+    "Thuận vợ thuận chồng, mãi ngọt ngào như thuở ban đầu nhé hai bạn!",
+    "Chúc cô dâu chú rể sớm đón tin vui, vạn sự an lành!",
+    "Thật hạnh phúc khi được chứng kiến chặng đường mới của Huy & Thảo!",
+  ],
+  seedWishes: [
+    {
+      name: "Anh Tú RCC",
+      side: "Nhà Trai",
+      message:
+        "Chúc mừng ngày trọng đại của Đinh Hùng & Kiều Trang! Chúc gia đình nhỏ luôn rộn rã tiếng cười.",
+      at: "08/12/2026",
+    },
+    {
+      name: "Tuấn Ngọc Phạm",
+      side: "Nhà Gái",
+      message:
+        "Thật hạnh phúc khi được chứng kiến chặng đường mới của Huy & Thảo!",
+      at: "04/12/2026",
+    },
+    {
+      name: "Chị An",
+      side: "Nhà Gái",
+      message: "Đẹp đôi quá! Chúc 2 em trăm năm hạnh phúc!",
+      at: "03/12/2026",
+    },
+  ],
+};
+
+export const footer = {
+  quote:
+    "“Cảm ơn bạn đã chung vui và lưu lại những kỷ niệm đẹp cùng chúng mình”",
+};
