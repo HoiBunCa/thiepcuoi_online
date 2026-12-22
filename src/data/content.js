@@ -60,9 +60,13 @@ export const images = {
   /** Album — category: candle | hydrangea | minimal | classic */
   album: Array.from({ length: 24 }, (_, i) => {
     const cats = ["hydrangea", "candle", "minimal", "classic"];
+    const heights = [800, 450, 900, 600, 750, 1000, 400, 840];
+    const h = heights[i % heights.length];
     return {
       id: i + 1,
-      src: img(`album-${i + 1}`, 600, 800),
+      src: img(`album-${i + 1}`, 600, h),
+      width: 600,
+      height: h,
       category: cats[i % cats.length],
       alt: `Ảnh cưới ${i + 1}`,
     };
