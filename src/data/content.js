@@ -222,32 +222,13 @@ export const guestbook = {
     "Một lời chúc hay một lời hẹn góp mặt đều làm ngày vui thêm trọn vẹn",
   wishChips: [
     "Chúc hai bạn trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau!",
-    "Chúc mừng ngày trọng đại của Đinh Hùng & Kiều Trang! Chúc gia đình nhỏ luôn rộn rã tiếng cười.",
+    "Chúc mừng ngày trọng đại của Hùng & Trang! Chúc gia đình nhỏ luôn rộn rã tiếng cười.",
     "Thuận vợ thuận chồng, mãi ngọt ngào như thuở ban đầu nhé hai bạn!",
     "Chúc cô dâu chú rể sớm đón tin vui, vạn sự an lành!",
-    "Thật hạnh phúc khi được chứng kiến chặng đường mới của Huy & Thảo!",
+    "Thật hạnh phúc khi được chứng kiến chặng đường mới của Hùng & Trang!",
   ],
   seedWishes: [
-    {
-      name: "Anh Tú RCC",
-      side: "Nhà Trai",
-      message:
-        "Chúc mừng ngày trọng đại của Đinh Hùng & Kiều Trang! Chúc gia đình nhỏ luôn rộn rã tiếng cười.",
-      at: "08/12/2026",
-    },
-    {
-      name: "Tuấn Ngọc Phạm",
-      side: "Nhà Gái",
-      message:
-        "Thật hạnh phúc khi được chứng kiến chặng đường mới của Huy & Thảo!",
-      at: "04/12/2026",
-    },
-    {
-      name: "Chị An",
-      side: "Nhà Gái",
-      message: "Đẹp đôi quá! Chúc 2 em trăm năm hạnh phúc!",
-      at: "03/12/2026",
-    },
+
   ],
 };
 

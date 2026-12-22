@@ -61,6 +61,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Nền gradient chạy liền suốt trang; các section để nền trong suốt. */
+#main-content {
+  background:
+    radial-gradient(ellipse 55% 6% at 8% 14%, rgba(244, 205, 214, 0.35), transparent 70%),
+    radial-gradient(ellipse 50% 5% at 94% 30%, rgba(137, 191, 226, 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 6% at 6% 52%, rgba(228, 205, 160, 0.25), transparent 70%),
+    radial-gradient(ellipse 55% 6% at 92% 70%, rgba(244, 205, 214, 0.3), transparent 70%),
+    radial-gradient(ellipse 60% 5% at 10% 88%, rgba(137, 191, 226, 0.2), transparent 70%),
+    linear-gradient(
+      180deg,
+      #e2edf8 0%,
+      #f5eef0 12%,
+      #fae8ec 24%,
+      #f6eee0 38%,
+      #e5eff8 52%,
+      #f9ebe8 66%,
+      #e8f0f9 80%,
+      #fbebee 100%
+    );
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -409,8 +430,7 @@ p {
   padding: clamp(1rem, 3vw, 1.75rem) var(--px) clamp(1.75rem, 4vw, 2.75rem);
   background:
     radial-gradient(ellipse 80% 60% at 20% 20%, rgba(207, 228, 242, 0.55), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(197, 164, 124, 0.12), transparent 50%),
-    var(--bg-mist);
+    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(197, 164, 124, 0.12), transparent 50%);
 }
 
 .hero-shell {
@@ -586,7 +606,7 @@ p {
 
 /* ---------- Couple ---------- */
 .couple-section {
-  background: var(--bg-porcelain);
+  background: transparent;
 }
 
 .lineage-plaque {
@@ -748,7 +768,7 @@ p {
 
 /* ---------- Story ---------- */
 .story-section {
-  background: var(--bg-linen);
+  background: transparent;
 }
 
 .story-timeline {
@@ -841,7 +861,7 @@ p {
 
 /* ---------- Album ---------- */
 .album-section {
-  background: var(--bg-porcelain);
+  background: transparent;
 }
 
 .album-filters {
@@ -919,7 +939,7 @@ p {
 
 /* ---------- Events ---------- */
 .events-section {
-  background: var(--bg-mist);
+  background: transparent;
 }
 
 .events-layout {
@@ -1126,8 +1146,7 @@ p {
 /* ---------- Guestbook ---------- */
 .guestbook-section {
   background:
-    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(207, 228, 242, 0.45), transparent 70%),
-    var(--bg-porcelain);
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(207, 228, 242, 0.45), transparent 70%);
 }
 
 .guest-shell {
@@ -1716,7 +1735,6 @@ p {
   #main-content {
     position: relative;
     z-index: 1;
-    background: var(--bg-mist);
     box-shadow: 0 28px 50px -18px rgba(11, 31, 48, 0.55);
   }
 
