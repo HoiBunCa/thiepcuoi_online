@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { events, site } from "../data/content";
 import { canChiYear, solarToLunar } from "../utils/lunar";
 import { DividerSprig, IconHeart, IconMapPin } from "./Icons";
@@ -13,14 +14,22 @@ function eventDay(ev, year, month) {
   return y === year && m === month ? d : null;
 }
 
-function Calendar() {
+/** "16:00 · Thứ Bảy, 16/01/2027" → { clock: "16:00 · Thứ Bảy", day: "16", month: "01" } */
+function splitTime(time) {
+  const date = time.match(/(\d{1,2})\/(\d{1,2})\/\d{4}/);
+  if (!date) return { clock: time, day: null, month: null };
+  const clock = time.slice(0, date.index).replace(/[,\s]+$/, "");
+  return { clock, day: pad(date[1]), month: pad(date[2]) };
+}
+
+function Calendar({ list }) {
   const { year, month } = events.calendar;
   const offset = (new Date(year, month - 1, 1).getDay() + 6) % 7;
   const daysInMonth = new Date(year, month, 0).getDate();
   const lunarYear = solarToLunar(15, month, year).year;
 
   const notesByDay = new Map();
-  events.list.forEach((ev) => {
+  list.forEach((ev) => {
     const day = eventDay(ev, year, month);
     if (day == null) return;
     const labels = notesByDay.get(day) ?? [];
@@ -99,7 +108,52 @@ function Calendar() {
   );
 }
 
+function EventCard({ ev }) {
+  const { clock, day, month } = splitTime(ev.time);
+  return (
+    <article className="event-card">
+      <header className="event-head">
+        <div>
+          <p className="event-side">{ev.side}</p>
+          <h3>{ev.title}</h3>
+        </div>
+        <a
+          className="btn btn-outline event-map-btn"
+          href={ev.mapUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <IconMapPin />
+          Xem bản đồ
+        </a>
+      </header>
+
+      <div className="event-when">
+        {day && (
+          <p className="event-date" aria-hidden>
+            <span className="event-date-day">{day}</span>
+            <span className="event-date-month">Tháng {month}</span>
+          </p>
+        )}
+        <div>
+          <p className="event-clock">{clock}</p>
+          {day && <p className="sr-only">Ngày {day}/{month}</p>}
+          <p className="event-lunar">{ev.lunar.replace(/^\(|\)$/g, "")}</p>
+        </div>
+      </div>
+
+      <p className="event-address">
+        <IconMapPin />
+        <span>{ev.address}</span>
+      </p>
+    </article>
+  );
+}
+
 export default function Events() {
+  const [group, setGroup] = useState(events.groups[0].id);
+  const list = events.list.filter((ev) => ev.group === group);
+
   return (
     <section className="events-section section-pad" id="events" aria-label="Sự Kiện Cưới">
       <div className="container">
@@ -111,35 +165,33 @@ export default function Events() {
           <DividerSprig />
         </header>
 
-        <div className="events-layout">
-          <Calendar />
-          <div id="events-list">
-            {events.list.map((ev) => (
-              <article className="event-card" key={ev.id}>
-                <header className="event-head">
-                  <div>
-                    <p className="event-side">{ev.side}</p>
-                    <h3>{ev.title}</h3>
-                  </div>
-                  <a
-                    className="btn btn-outline event-map-btn"
-                    href={ev.mapUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <IconMapPin />
-                    Xem bản đồ
-                  </a>
-                </header>
-                <ul className="event-meta">
-                  <li>
-                    {ev.time}
-                    <br />
-                    {ev.lunar}
-                  </li>
-                  <li>{ev.address}</li>
-                </ul>
-              </article>
+        <div className="events-switch" role="tablist" aria-label="Chọn bên khách mời">
+          {events.groups.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              role="tab"
+              id={`events-tab-${g.id}`}
+              aria-controls="events-panel"
+              aria-selected={group === g.id}
+              className={group === g.id ? "active" : ""}
+              onClick={() => setGroup(g.id)}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
+
+        <div
+          className="events-layout"
+          id="events-panel"
+          role="tabpanel"
+          aria-labelledby={`events-tab-${group}`}
+        >
+          <Calendar list={list} />
+          <div className="events-list" key={group}>
+            {list.map((ev) => (
+              <EventCard key={ev.id} ev={ev} />
             ))}
           </div>
         </div>

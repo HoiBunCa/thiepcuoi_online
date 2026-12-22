@@ -181,9 +181,15 @@ export const events = {
     year: 2027,
     month: 1, // 1–12
   },
+  /** Nút chọn bên; mỗi sự kiện trong `list` thuộc một `group`. Nút đầu tiên được chọn sẵn. */
+  groups: [
+    { id: "bride", label: "Bạn cô dâu" },
+    { id: "groom", label: "Bạn chú rể" },
+  ],
   list: [
     {
       id: "com-than-mat-gai",
+      group: "bride",
       side: "Nhà Gái · Bình Sơn - Ninh Bình",
       title: "Bữa Cơm Thân Mật — Nhà Gái",
       short: "Cơm Thân Mật Nhà Gái",
@@ -194,16 +200,18 @@ export const events = {
     },
     {
       id: "vu-quy",
+      group: "bride",
       side: "Nhà Gái · Bình Sơn - Ninh Bình",
       title: "Lễ Vu Quy",
       short: "Lễ Vu Quy",
-      time: "07:30 · Thứ Bảy, 12/12/2026",
-      lunar: "(Tức ngày 04 tháng 11 năm Bính Ngọ)",
+      time: "07:30 · Thứ Bảy, 17/01/2027",
+      lunar: "(Tức ngày 10 tháng 12 năm Bính Ngọ)",
       address: "Tư gia Nhà gái — Thôn Hai Nhất (Đô Hai cũ) - Xã Bình Sơn - Tỉnh Ninh Bình",
       mapUrl: "https://maps.app.goo.gl/7now7Qne6RdP4c6BA",
     },
     {
       id: "com-than-mat-trai",
+      group: "groom",
       side: "Nhà Trai · Hoa Lư - Ninh Bình",
       title: "Bữa Cơm Thân Mật — Nhà Trai",
       short: "Cơm Thân Mật Nhà Trai",
@@ -214,6 +222,7 @@ export const events = {
     },
     {
       id: "thanh-hon",
+      group: "groom",
       side: "Nhà Trai · Hoa Lư - Ninh Bình",
       title: "Lễ Thành Hôn",
       short: "Lễ Thành Hôn",
