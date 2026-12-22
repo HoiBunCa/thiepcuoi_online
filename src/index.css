@@ -2108,6 +2108,16 @@ img[data-zoom]:focus-visible {
 }
 
 /* ---------- Cursor effects ---------- */
+/* Dưới nav (40) và dock (45), trên nội dung và hoa hai bên. */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 30;
+}
+
 .cursor-effects {
   position: fixed;
   inset: 0;

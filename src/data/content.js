@@ -79,10 +79,10 @@ export const images = {
   groom: "/images/QUY07001.jpg",
   bride: "/images/QUY06313.jpg",
   story: [
-    img("story-meet", 480, 640),
-    img("story-together", 480, 640),
-    img("story-propose", 480, 640),
-    img("story-home", 480, 640),
+    "/images/QUY06517.jpg",
+    "/images/QUY07312.jpg",
+    "/images/QUY07646.jpg",
+    "/images/QUY07875.jpg",
   ],
   footer: img("footer-couple", 1200, 700),
   /** Album — category: candle | hydrangea | minimal | classic */
@@ -111,7 +111,7 @@ export const family = {
     title: "Nhà Gái",
     father: "Ông Lê Xuân Năng",
     mother: "Bà Nguyễn Thị Loan",
-    location: "Bình Sơn, Ninh Bình",
+    location: "Bình Sơn - Ninh Bình",
   },
 };
 

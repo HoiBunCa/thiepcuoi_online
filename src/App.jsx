@@ -13,6 +13,7 @@ import Intro from "./components/Intro";
 import Lightbox from "./components/Lightbox";
 import Nav from "./components/Nav";
 import QuickActions from "./components/QuickActions";
+import Snowfall from "./components/Snowfall";
 import Story from "./components/Story";
 import { site } from "./data/content";
 import { initReveal } from "./utils/reveal";
@@ -115,6 +116,8 @@ export default function App() {
           <CornerBloom key={corner} className={`corner-bloom is-${corner}`} />
         ))}
       </div>
+
+      <Snowfall />
 
       <FloatingDock
         musicOn={musicOn}
