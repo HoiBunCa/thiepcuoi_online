@@ -125,18 +125,21 @@ export const events = {
   heading: "Sự Kiện Cưới",
   subtitle:
     "Sự hiện diện của Quý vị là niềm vinh hạnh lớn cho gia đình chúng tôi",
+  /**
+   * Lịch "Save the Date": ngày âm lịch, năm Can Chi, ngày trái tim và
+   * dòng ghi chú bên dưới đều tự tính từ `list` (theo ngày trong `time`
+   * và tên ngắn `short`). Chỉ cần đổi year/month.
+   */
   calendar: {
-    monthLabel: "Tháng 1",
-    yearLabel: "2027 · Năm Đinh Mùi",
     year: 2027,
-    month: 0, // 0-indexed (tháng 1)
-    highlightDays: [16, 17],
+    month: 1, // 1–12
   },
   list: [
     {
       id: "com-than-mat-gai",
       side: "Nhà Gái · Bình Sơn - Hà Nam",
       title: "Bữa Cơm Thân Mật — Nhà Gái",
+      short: "Cơm Thân Mật Nhà Gái",
       time: "16:00 · Thứ Bảy, 16/01/2027",
       lunar: "(Tức ngày 09 tháng 12 năm Bính Ngọ)",
       address: "Tư gia Nhà gái — Thôn Hai Nhất (Đô Hai cũ) - Xã Bình Sơn - Tỉnh Ninh Bình",
@@ -146,6 +149,7 @@ export const events = {
       id: "vu-quy",
       side: "Nhà Gái · Bình Lục - Hà Nam",
       title: "Lễ Vu Quy",
+      short: "Lễ Vu Quy",
       time: "07:30 · Thứ Bảy, 12/12/2026",
       lunar: "(Tức ngày 04 tháng 11 năm Bính Ngọ)",
       address: "Tư gia Nhà gái — Thôn Hai Nhất (Đô Hai cũ) - Xã Bình Sơn - Tỉnh Ninh Bình",
@@ -155,6 +159,7 @@ export const events = {
       id: "com-than-mat-trai",
       side: "Nhà Trai · Hoa Lư - Ninh Bình",
       title: "Bữa Cơm Thân Mật — Nhà Trai",
+      short: "Cơm Thân Mật Nhà Trai",
       time: "16:00 · Thứ Bảy, 16/01/2027",
       lunar: "(Tức ngày 09 tháng 12 năm Bính Ngọ)",
       address: "Tư gia Nhà trai — Số 47 đường Nam Thành - Phường Hoa Lư - Tỉnh Ninh Bình",
@@ -164,6 +169,7 @@ export const events = {
       id: "thanh-hon",
       side: "Nhà Trai · Hoa Lư - Ninh Bình",
       title: "Lễ Thành Hôn",
+      short: "Lễ Thành Hôn",
       time: "10:30 · Chủ Nhật, 17/01/2027",
       lunar: "(Tức ngày 10 tháng 12 năm Bính Ngọ)",
       address: "Tư gia Nhà trai — Số 47 đường Nam Thành - Phường Hoa Lư - Tỉnh Ninh Bình",
@@ -175,15 +181,15 @@ export const events = {
 export const giftBoxes = [
   {
     label: "Mừng cưới đến Chú Rể",
-    bank: "TPBank",
-    accountName: "ĐÀO Đinh Hùng",
-    accountNumber: "01874475901",
+    bank: "MSB",
+    accountName: "DINH VAN HUNG",
+    accountNumber: "03101016586551",
   },
   {
     label: "Mừng cưới đến Cô Dâu",
-    bank: "BIDV",
-    accountName: "NGUYỄN Kiều Trang",
-    accountNumber: "8844286206",
+    bank: "Vietcombank",
+    accountName: "LE THI KIEU TRANG",
+    accountNumber: "1852444391",
   },
 ];
 

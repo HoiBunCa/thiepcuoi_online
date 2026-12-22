@@ -1,42 +1,98 @@
-import { events } from "../data/content";
-import { DividerSprig } from "./Icons";
+import { events, site } from "../data/content";
+import { canChiYear, solarToLunar } from "../utils/lunar";
+import { DividerSprig, IconHeart } from "./Icons";
+import Monogram from "./Monogram";
+
+const DOWS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+const pad = (n) => String(n).padStart(2, "0");
+
+function eventDay(ev, year, month) {
+  const match = ev.time.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (!match) return null;
+  const [, d, m, y] = match.map(Number);
+  return y === year && m === month ? d : null;
+}
 
 function Calendar() {
-  const { year, month, monthLabel, yearLabel, highlightDays } = events.calendar;
-  const firstDow = new Date(year, month, 1).getDay(); // 0=CN
-  // Convert to Mon-first: Mon=0 ... Sun=6
-  const offset = (firstDow + 6) % 7;
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const cells = [];
-  for (let i = 0; i < offset; i += 1) cells.push(null);
-  for (let d = 1; d <= daysInMonth; d += 1) cells.push(d);
+  const { year, month } = events.calendar;
+  const offset = (new Date(year, month - 1, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const lunarYear = solarToLunar(15, month, year).year;
 
-  const dows = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+  const notesByDay = new Map();
+  events.list.forEach((ev) => {
+    const day = eventDay(ev, year, month);
+    if (day == null) return;
+    const labels = notesByDay.get(day) ?? [];
+    labels.push(ev.short ?? ev.title);
+    notesByDay.set(day, labels);
+  });
+  const notes = [...notesByDay.entries()].sort(([a], [b]) => a - b);
+
+  const cells = Array.from({ length: offset }, () => null);
+  for (let d = 1; d <= daysInMonth; d += 1) {
+    const lunar = solarToLunar(d, month, year);
+    cells.push({
+      day: d,
+      lunar: lunar.day === 1 ? `1/${lunar.month}${lunar.leap ? "N" : ""}` : String(lunar.day),
+      lunarStart: lunar.day === 1,
+      highlight: notesByDay.has(d),
+    });
+  }
 
   return (
-    <aside className="calendar-card">
-      <p style={{ fontSize: "0.75rem", color: "var(--ink-muted)", letterSpacing: "0.08em" }}>
-        Save the Date
-      </p>
-      <h3>{monthLabel}</h3>
-      <p className="calendar-year">{yearLabel}</p>
-      <div className="calendar-grid" id="calendar-grid">
-        {dows.map((d) => (
-          <div key={d} className="dow" role="columnheader">
-            {d}
-          </div>
-        ))}
-        {cells.map((day, i) =>
-          day == null ? (
-            <div key={`e-${i}`} />
-          ) : (
-            <div
-              key={day}
-              className={`day${highlightDays.includes(day) ? " highlight" : ""}`}
-            >
-              {day}
+    <aside className="calendar-card" aria-label={`Lịch tháng ${month} năm ${year}`}>
+      <div className="calendar-inner">
+        <div className="calendar-mono" aria-hidden>
+          <Monogram text={site.monogram} size={46} />
+        </div>
+        <p className="calendar-eyebrow">Save the Date</p>
+        <h3>Tháng {month}</h3>
+        <p className="calendar-year">
+          {year} · Năm {canChiYear(lunarYear)}
+        </p>
+
+        <div className="calendar-grid" id="calendar-grid" role="grid">
+          {DOWS.map((d) => (
+            <div key={d} className={`dow${d === "CN" ? " is-sunday" : ""}`} role="columnheader">
+              {d}
             </div>
-          )
+          ))}
+          {cells.map((cell, i) =>
+            cell == null ? (
+              <div key={`e-${i}`} />
+            ) : (
+              <div
+                key={cell.day}
+                className={`day${cell.highlight ? " is-wedding" : ""}`}
+                role="gridcell"
+              >
+                <span className="day-solar">
+                  {cell.highlight && <IconHeart size={30} />}
+                  <span>{cell.day}</span>
+                </span>
+                <span className={`day-lunar${cell.lunarStart ? " is-start" : ""}`}>
+                  {cell.lunar}
+                </span>
+              </div>
+            )
+          )}
+        </div>
+
+        {notes.length > 0 && (
+          <ul className="calendar-notes">
+            {notes.map(([day, labels]) => (
+              <li key={day}>
+                <IconHeart size={13} />
+                <span>
+                  <strong>
+                    {pad(day)}/{pad(month)}
+                  </strong>{" "}
+                  · {labels.join(" & ")}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
     </aside>
