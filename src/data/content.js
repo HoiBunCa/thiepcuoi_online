@@ -178,18 +178,25 @@ export const events = {
   ],
 };
 
+/**
+ * `qr`: ảnh mã QR chuyển khoản (đặt trong public/images/qr/). Có thể thay bằng
+ * ảnh QR xuất từ app ngân hàng (png/jpg). Hai file hiện tại tạo từ VietQR:
+ * https://img.vietqr.io/image/<MÃ NH>-<SỐ TK>-qr_only.svg?accountName=...&addInfo=...
+ */
 export const giftBoxes = [
   {
     label: "Mừng cưới đến Chú Rể",
     bank: "MSB",
     accountName: "DINH VAN HUNG",
     accountNumber: "03101016586551",
+    qr: "/images/qr/qr-chu-re.svg",
   },
   {
     label: "Mừng cưới đến Cô Dâu",
     bank: "Vietcombank",
     accountName: "LE THI KIEU TRANG",
     accountNumber: "1852444391",
+    qr: "/images/qr/qr-co-dau.svg",
   },
 ];
 

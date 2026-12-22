@@ -54,23 +54,38 @@ export default function GiftModal({ open, onClose }) {
           chúng mình. Nếu bạn ở xa muốn gửi gắm chút tấm lòng, chúng mình xin
           trân trọng đón nhận.
         </p>
-        {giftBoxes.map((box) => (
-          <div className="gift-card" key={box.accountNumber}>
-            <p className="label">{box.label}</p>
-            <p className="bank">Ngân hàng: {box.bank}</p>
-            <p className="name">{box.accountName}</p>
-            <div className="number-row">
-              <span className="number">{box.accountNumber}</span>
-              <button
-                type="button"
-                className="copy-btn"
-                onClick={() => copyNumber(box.accountNumber)}
-              >
-                {copied === box.accountNumber ? "Đã copy" : "Sao chép"}
-              </button>
+        <div className="gift-grid">
+          {giftBoxes.map((box) => (
+            <div className="gift-card" key={box.accountNumber}>
+              <p className="label">{box.label}</p>
+              {box.qr && (
+                <figure className="gift-qr">
+                  <img
+                    src={box.qr}
+                    alt={`Mã QR chuyển khoản ${box.bank} – ${box.accountName}`}
+                    width="200"
+                    height="200"
+                  />
+                  <a className="gift-qr-download" href={box.qr} download>
+                    Tải mã QR
+                  </a>
+                </figure>
+              )}
+              <p className="bank">Ngân hàng: {box.bank}</p>
+              <p className="name">{box.accountName}</p>
+              <div className="number-row">
+                <span className="number">{box.accountNumber}</span>
+                <button
+                  type="button"
+                  className="copy-btn"
+                  onClick={() => copyNumber(box.accountNumber)}
+                >
+                  {copied === box.accountNumber ? "Đã copy" : "Sao chép"}
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );
