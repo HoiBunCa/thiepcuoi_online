@@ -1,6 +1,7 @@
 """Django settings cho service quản lý lời chúc & xác nhận tham dự."""
 
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -13,15 +14,30 @@ def env_list(name, default=""):
     return [item.strip() for item in os.environ.get(name, default).split(",") if item.strip()]
 
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+ON_VERCEL = bool(os.environ.get("VERCEL"))
+
+DEBUG = os.environ.get("DJANGO_DEBUG", "0" if ON_VERCEL else "1") == "1"
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 if not SECRET_KEY:
-    if not DEBUG:
+    # Lệnh manage.py (collectstatic, migrate, bước dò settings khi Vercel build) không ký dữ liệu
+    # nên chạy được khi thiếu key; chỉ server phục vụ request mới bắt buộc có key thật.
+    if not DEBUG and Path(sys.argv[0]).name != "manage.py":
         raise RuntimeError("Cần đặt biến môi trường DJANGO_SECRET_KEY khi DJANGO_DEBUG=0")
     SECRET_KEY = "dev-only-insecure-key"
 
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
+# Domain của chính deployment trên Vercel (production, nhánh, preview) — Vercel tự cung cấp.
+VERCEL_HOSTS = [
+    host
+    for host in (
+        os.environ.get("VERCEL_PROJECT_PRODUCTION_URL"),
+        os.environ.get("VERCEL_BRANCH_URL"),
+        os.environ.get("VERCEL_URL"),
+    )
+    if host
+]
+ALLOWED_HOSTS += VERCEL_HOSTS
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -66,7 +82,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-DATABASE_URL = config('DATABASE_URL', default="123")
+DATABASE_URL = config("DATABASE_URL", default="")
 if DATABASE_URL:
     # Supabase: dùng connection string của Supavisor pooler (Project → Connect).
     # Cổng 6543 là transaction mode, không hỗ trợ server-side cursor và kết nối giữ lâu.
@@ -114,7 +130,7 @@ CORS_ALLOWED_ORIGINS = env_list(
 )
 # Ví dụ cho preview deploy của Vercel: ^https://thiepcuoi-online-.*\.vercel\.app$
 CORS_ALLOWED_ORIGIN_REGEXES = env_list("CORS_ALLOWED_ORIGIN_REGEXES")
-CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
+CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS") + [f"https://{host}" for host in VERCEL_HOSTS]
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
