@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { site } from "../data/content";
+import useScrollLock from "../hooks/useScrollLock";
 import { IconClose, IconGift, IconMenu, IconMusic } from "./Icons";
 import Monogram from "./Monogram";
 
@@ -27,12 +28,7 @@ export default function Nav({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
+  useScrollLock(menuOpen);
 
   return (
     <>
@@ -99,6 +95,7 @@ export default function Nav({
         className={`mobile-drawer${menuOpen ? " open" : ""}`}
         aria-hidden={!menuOpen}
         id="mobile-drawer"
+        data-lenis-prevent
       >
         <div className="drawer-head">
           <Monogram text={site.monogram} size={48} />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { scrollToTarget } from "../utils/smoothScroll";
 import { IconGift, IconMusic, IconUp } from "./Icons";
 
 export default function FloatingDock({ musicOn, onToggleMusic, onOpenGift }) {
@@ -36,7 +37,7 @@ export default function FloatingDock({ musicOn, onToggleMusic, onOpenGift }) {
           type="button"
           className="icon-btn"
           aria-label="Lên đầu trang"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => scrollToTarget(0)}
         >
           <IconUp />
         </button>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { giftBoxes } from "../data/content";
+import useScrollLock from "../hooks/useScrollLock";
 import { IconClose } from "./Icons";
 
 export default function GiftModal({ open, onClose }) {
@@ -11,12 +12,10 @@ export default function GiftModal({ open, onClose }) {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
+
+  useScrollLock(open);
 
   async function copyNumber(number) {
     try {
@@ -38,6 +37,7 @@ export default function GiftModal({ open, onClose }) {
     >
       <div
         className="modal"
+        data-lenis-prevent
         role="dialog"
         aria-modal="true"
         aria-labelledby="gift-modal-title"

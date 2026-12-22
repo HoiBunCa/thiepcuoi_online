@@ -12,6 +12,8 @@ import Nav from "./components/Nav";
 import QuickActions from "./components/QuickActions";
 import Story from "./components/Story";
 import { site } from "./data/content";
+import { initReveal } from "./utils/reveal";
+import { initSmoothScroll } from "./utils/smoothScroll";
 
 export default function App() {
   const [giftOpen, setGiftOpen] = useState(false);
@@ -21,6 +23,15 @@ export default function App() {
 
   useEffect(() => {
     document.title = site.title;
+  }, []);
+
+  useEffect(() => {
+    const stopSmoothScroll = initSmoothScroll();
+    const stopReveal = initReveal();
+    return () => {
+      stopReveal();
+      stopSmoothScroll();
+    };
   }, []);
 
   useEffect(() => {

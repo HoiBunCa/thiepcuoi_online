@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { albumFilters, images } from "../data/content";
+import useScrollLock from "../hooks/useScrollLock";
 import { DividerSprig, IconClose } from "./Icons";
 
 const PAGE = 12;
@@ -8,6 +9,7 @@ export default function Album() {
   const [filter, setFilter] = useState("all");
   const [visible, setVisible] = useState(PAGE);
   const [lightbox, setLightbox] = useState(null);
+  useScrollLock(Boolean(lightbox));
 
   const filtered = useMemo(() => {
     if (filter === "all") return images.album;
