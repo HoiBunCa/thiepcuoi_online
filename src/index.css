@@ -1850,28 +1850,135 @@ p {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: rgba(11, 31, 48, 0.96);
+  background: rgba(11, 31, 48, 0.94);
+  backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
-  padding: 1.5rem;
+  padding: 3.5rem clamp(1rem, 6vw, 5rem);
+  animation: lightbox-fade 0.3s var(--ease);
 }
 
-.lightbox img {
-  max-height: 88vh;
-  max-width: min(100%, 720px);
+.lightbox-figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  max-width: 100%;
+}
+
+.lightbox-figure img {
+  max-height: calc(100vh - 9rem);
+  max-width: min(100%, 960px);
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: 6px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+  animation: lightbox-zoom 0.45s var(--ease);
 }
 
-.lightbox-close {
+.lightbox-figure figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.lightbox-count {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.lightbox-close,
+.lightbox-nav {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  display: grid;
+  place-items: center;
   color: white;
   width: 2.75rem;
   height: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+
+.lightbox-close {
+  top: 1rem;
+  right: 1rem;
+}
+
+.lightbox-nav {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.lightbox-nav.is-prev {
+  left: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.lightbox-nav.is-next {
+  right: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.06);
+}
+
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lightbox-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@media (max-width: 560px) {
+  .lightbox {
+    padding: 3.5rem 0.75rem 4.75rem;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 1rem;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox-figure img {
+    animation: none;
+  }
+}
+
+/* Ảnh bấm được để phóng to */
+[data-zoom] img,
+img[data-zoom] {
+  transition: transform 0.5s var(--ease), opacity 1.1s var(--ease);
+}
+
+.story-photo:hover img,
+.arch-frame:hover img[data-zoom] {
+  transform: scale(1.04);
+}
+
+#hero-slides:focus-visible,
+img[data-zoom]:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
 }
 
 /* ---------- Cursor effects ---------- */

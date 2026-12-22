@@ -21,6 +21,9 @@ export default function Story() {
                   src={images.story[i]}
                   alt={item.title}
                   loading="lazy"
+                  data-zoom="story"
+                  tabIndex={0}
+                  role="button"
                 />
               </div>
               <div className="story-rail">

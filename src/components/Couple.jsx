@@ -51,6 +51,9 @@ export default function Couple() {
                 alt={coupleBios.groom.name}
                 className="active"
                 loading="lazy"
+                data-zoom="couple"
+                tabIndex={0}
+                role="button"
               />
             </div>
             <p className="portrait-role" id="groom-role">
@@ -76,6 +79,9 @@ export default function Couple() {
                 alt={coupleBios.bride.name}
                 className="active"
                 loading="lazy"
+                data-zoom="couple"
+                tabIndex={0}
+                role="button"
               />
             </div>
             <p className="portrait-role" id="bride-role">

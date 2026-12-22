@@ -65,6 +65,9 @@ export default function GiftModal({ open, onClose }) {
                     alt={`Mã QR chuyển khoản ${box.bank} – ${box.accountName}`}
                     width="200"
                     height="200"
+                    data-zoom="qr"
+                    tabIndex={0}
+                    role="button"
                   />
                   <a className="gift-qr-download" href={box.qr} download>
                     Tải mã QR

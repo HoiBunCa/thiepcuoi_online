@@ -104,6 +104,20 @@ export function IconUp({ size = 18 }) {
   );
 }
 
+export function IconChevron({ size = 22, direction = "right" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d={direction === "left" ? "m14 6-6 6 6 6" : "m10 6 6 6-6 6"}
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function IconMapPin({ size = 16 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>

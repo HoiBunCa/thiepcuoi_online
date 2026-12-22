@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { images, site } from "../data/content";
+import { openLightbox } from "../utils/lightbox";
 import { IconPause, IconPlay } from "./Icons";
 import Monogram from "./Monogram";
 
@@ -39,6 +40,13 @@ export default function Hero() {
     }, 4200);
     return () => clearInterval(id);
   }, [playing, slides.length]);
+
+  function zoomSlide() {
+    openLightbox(
+      slides.map((src, i) => ({ src, alt: `Ảnh mở đầu ${i + 1}` })),
+      slide,
+    );
+  }
 
   return (
     <section className="hero" id="hero" aria-label="Giới thiệu lễ cưới">
@@ -97,7 +105,20 @@ export default function Hero() {
         </div>
 
         <div className="hero-media">
-          <div className="arch-frame" id="hero-slides">
+          <div
+            className="arch-frame"
+            id="hero-slides"
+            role="button"
+            tabIndex={0}
+            aria-label="Phóng to ảnh"
+            onClick={zoomSlide}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                zoomSlide();
+              }
+            }}
+          >
             {slides.map((src, i) => (
               <img
                 key={src}

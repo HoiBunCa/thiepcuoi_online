@@ -1,15 +1,12 @@
 import { useMemo, useState } from "react";
 import { albumFilters, images } from "../data/content";
-import useScrollLock from "../hooks/useScrollLock";
-import { DividerSprig, IconClose } from "./Icons";
+import { DividerSprig } from "./Icons";
 
 const PAGE = 12;
 
 export default function Album() {
   const [filter, setFilter] = useState("all");
   const [visible, setVisible] = useState(PAGE);
-  const [lightbox, setLightbox] = useState(null);
-  useScrollLock(Boolean(lightbox));
 
   const filtered = useMemo(() => {
     if (filter === "all") return images.album;
@@ -62,7 +59,7 @@ export default function Album() {
               type="button"
               className="album-item"
               aria-label={`Xem ${photo.alt}`}
-              onClick={() => setLightbox(photo)}
+              data-zoom="album"
             >
               <img src={photo.src} alt={photo.alt} loading="lazy" />
             </button>
@@ -88,31 +85,6 @@ export default function Album() {
           )}
         </div>
       </div>
-
-      {lightbox && (
-        <div
-          className="lightbox"
-          id="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightbox.alt}
-          onClick={() => setLightbox(null)}
-        >
-          <button
-            type="button"
-            className="lightbox-close"
-            aria-label="Đóng"
-            onClick={() => setLightbox(null)}
-          >
-            <IconClose />
-          </button>
-          <img
-            src={lightbox.src}
-            alt={lightbox.alt}
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
     </section>
   );
 }
