@@ -40,6 +40,34 @@ export const intro = {
   footnote: "Có những niềm vui, chỉ trọn vẹn khi có bạn.",
 };
 
+/**
+ * Ảnh album trong public/images/album/.
+ * "doc" = ảnh dọc 2:3, "ngang" = ảnh ngang 3:2 — giúp Masonry xếp đúng ngay cả khi ảnh chưa tải xong.
+ */
+const albumFiles = [
+  ["QUY06319.jpg", "doc"],
+  ["QUY06419.jpg", "doc"],
+  ["QUY06436.jpg", "doc"],
+  ["QUY06630.jpg", "doc"],
+  ["QUY06635.jpg", "doc"],
+  ["QUY06765.jpg", "doc"],
+  ["QUY06805.jpg", "doc"],
+  ["QUY06971.jpg", "doc"],
+  ["QUY07007.jpg", "doc"],
+  ["QUY07095.jpg", "doc"],
+  ["QUY07226.jpg", "ngang"],
+  ["QUY07290.jpg", "doc"],
+  ["QUY07368.jpg", "ngang"],
+  ["QUY07392.jpg", "doc"],
+  ["QUY07522.jpg", "doc"],
+  ["QUY07613.jpg", "doc"],
+  ["QUY07739.jpg", "doc"],
+  ["QUY07819.jpg", "doc"],
+  ["QUY07868.jpg", "doc"],
+  ["QUY07945.jpg", "doc"],
+  ["QUY08019.jpg", "doc"],
+];
+
 export const images = {
   /** Hero carousel (ảnh mở đầu) */
   hero: [
@@ -58,15 +86,14 @@ export const images = {
   ],
   footer: img("footer-couple", 1200, 700),
   /** Album — category: candle | hydrangea | minimal | classic */
-  album: Array.from({ length: 24 }, (_, i) => {
+  album: albumFiles.map(([file, orientation], i) => {
     const cats = ["hydrangea", "candle", "minimal", "classic"];
-    const heights = [800, 450, 900, 600, 750, 1000, 400, 840];
-    const h = heights[i % heights.length];
+    const landscape = orientation === "ngang";
     return {
       id: i + 1,
-      src: img(`album-${i + 1}`, 600, h),
-      width: 600,
-      height: h,
+      src: `/images/album/${file}`,
+      width: landscape ? 3 : 2,
+      height: landscape ? 2 : 3,
       category: cats[i % cats.length],
       alt: `Ảnh cưới ${i + 1}`,
     };
