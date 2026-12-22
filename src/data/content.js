@@ -79,10 +79,10 @@ export const images = {
   groom: "/images/QUY07001.jpg",
   bride: "/images/QUY06313.jpg",
   story: [
-    "/images/QUY06517.jpg",
-    "/images/QUY07312.jpg",
-    "/images/QUY07646.jpg",
-    "/images/QUY07875.jpg",
+    "/images/story/gapgo.jpg",
+    "/images/story/ngaythang.jpg",
+    "/images/story/cauhon.jpg",
+    "/images/story/chungnha.jpg",
   ],
   footer: img("footer-couple", 1200, 700),
   /** Album — category: candle | hydrangea | minimal | classic */
