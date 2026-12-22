@@ -12,7 +12,6 @@ const SELECTOR = [
   ".guest-shell",
   ".wishes-block",
   ".gift-cta",
-  ".footer-inner",
 ].join(",");
 
 const STAGGER_MS = 110;

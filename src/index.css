@@ -1679,6 +1679,60 @@ p {
   text-decoration: underline;
 }
 
+.footer-garland {
+  display: block;
+  width: min(280px, 72vw);
+  margin: 0 auto 1.25rem;
+}
+
+.footer-flora {
+  position: absolute;
+  bottom: -6px;
+  width: clamp(110px, 18vw, 250px);
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: flora-sway 8s ease-in-out infinite alternate;
+}
+
+.footer-flora.is-left {
+  left: -6px;
+}
+
+.footer-flora.is-right {
+  right: -6px;
+  scale: -1 1;
+  animation-delay: -4s;
+}
+
+@media (max-width: 560px) {
+  .footer-inner {
+    padding-bottom: 8rem;
+  }
+}
+
+/* Footer ghim ở đáy, nằm dưới nội dung; cuộn tới cuối thì nội dung trượt lên để lộ footer.
+   Chỉ bật khi màn hình đủ cao để footer không bị cắt phần trên. */
+@media (min-height: 700px) {
+  #main-content {
+    position: relative;
+    z-index: 1;
+    background: var(--bg-mist);
+    box-shadow: 0 28px 50px -18px rgba(11, 31, 48, 0.55);
+  }
+
+  .site-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-flora {
+    animation: none;
+  }
+}
+
 /* ---------- Floating dock ---------- */
 .floating-dock {
   position: fixed;

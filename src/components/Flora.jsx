@@ -213,6 +213,33 @@ export function SideBouquet({ className }) {
   );
 }
 
+/** Vòng hoa nằm ngang, đối xứng qua bông mẫu đơn ở giữa. */
+export function FloralGarland({ className }) {
+  const side = (flip) => {
+    const x = (v) => (flip ? 280 - v : v);
+    return (
+      <g key={flip ? "r" : "l"}>
+        <Stem p0={[140, 44]} c={[x(80), 18]} p1={[x(14), 50]} width={1.5} />
+        <Wheat p0={[140, 44]} c={[x(90), 70]} p1={[x(36), 66]} />
+        <Leaf at={[x(70), 30]} rot={flip ? 70 : -70} size={1.3} />
+        <Leaf at={[x(112), 30]} rot={flip ? 110 : -110} size={1.2} />
+        <Leaf at={[x(40), 40]} rot={flip ? 60 : -60} size={1} />
+        <Hydrangea at={[x(96), 40]} r={17} />
+        <Daisy at={[x(52), 44]} r={10} />
+        <Daisy at={[x(24), 50]} r={7} />
+        <circle cx={x(72)} cy={56} r="3.5" fill="#ecc768" />
+      </g>
+    );
+  };
+  return (
+    <svg className={className} viewBox="0 0 280 84" aria-hidden>
+      {side(false)}
+      {side(true)}
+      <Peony at={[140, 42]} r={28} />
+    </svg>
+  );
+}
+
 function seeded(seed) {
   let s = seed;
   return () => {

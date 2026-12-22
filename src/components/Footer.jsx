@@ -1,4 +1,5 @@
 import { footer, images, site } from "../data/content";
+import { FloralGarland, Wildflowers } from "./Flora";
 
 export default function Footer() {
   return (
@@ -6,7 +7,10 @@ export default function Footer() {
       <div className="footer-bg" aria-hidden>
         <img id="footer-photo" src={images.footer} alt="" loading="lazy" />
       </div>
+      <Wildflowers className="footer-flora is-left" />
+      <Wildflowers className="footer-flora is-right" />
       <div className="footer-inner">
+        <FloralGarland className="footer-garland" />
         <p className="footer-quote" id="footer-quote">
           {footer.quote}
         </p>
