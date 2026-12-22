@@ -1562,6 +1562,16 @@ p {
   background: rgba(255, 255, 255, 0.1);
 }
 
+/* ---------- Cursor effects ---------- */
+.cursor-effects {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .hero-shell {

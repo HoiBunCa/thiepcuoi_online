@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Album from "./components/Album";
 import Couple from "./components/Couple";
+import CursorEffects from "./components/CursorEffects";
 import Events from "./components/Events";
 import FloatingDock from "./components/FloatingDock";
 import Footer from "./components/Footer";
@@ -94,6 +95,8 @@ export default function App() {
       />
 
       <GiftModal open={giftOpen} onClose={() => setGiftOpen(false)} />
+
+      <CursorEffects />
 
       {site.musicUrl ? (
         <audio ref={audioRef} src={site.musicUrl} loop preload="auto" />
