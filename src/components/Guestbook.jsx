@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createRsvp, createWish, fetchWishes, hasApi } from "../api";
 import { events, guestbook } from "../data/content";
 import GiftCta from "./GiftCta";
 import { DividerSprig } from "./Icons";
@@ -18,13 +19,14 @@ function loadWishes() {
 
 export default function Guestbook({ onOpenGift }) {
   const [tab, setTab] = useState("wish");
-  const [wishes, setWishes] = useState(loadWishes);
+  const [wishes, setWishes] = useState(() => (hasApi ? [] : loadWishes()));
   const [wishForm, setWishForm] = useState({
     name: "",
     side: "Nhà Trai",
     message: "",
   });
-  const [wishOk, setWishOk] = useState("");
+  const [wishOk, setWishOk] = useState(null);
+  const [wishSending, setWishSending] = useState(false);
   const [rsvpForm, setRsvpForm] = useState({
     name: "",
     phone: "",
@@ -32,11 +34,24 @@ export default function Guestbook({ onOpenGift }) {
     eventIds: events.list.map((e) => e.id),
     note: "",
   });
-  const [rsvpOk, setRsvpOk] = useState("");
+  const [rsvpOk, setRsvpOk] = useState(null);
+  const [rsvpSending, setRsvpSending] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem(WISH_KEY, JSON.stringify(wishes));
+    if (!hasApi) return;
+    fetchWishes()
+      .then(setWishes)
+      .catch((err) => console.warn("Không tải được lời chúc:", err));
+  }, []);
+
+  useEffect(() => {
+    if (!hasApi) localStorage.setItem(WISH_KEY, JSON.stringify(wishes));
   }, [wishes]);
+
+  function flash(setter, text, ms = 3500, error = false) {
+    setter({ text, error });
+    setTimeout(() => setter(null), ms);
+  }
 
   function toggleEvent(id) {
     setRsvpForm((f) => ({
@@ -47,44 +62,70 @@ export default function Guestbook({ onOpenGift }) {
     }));
   }
 
-  function submitWish(e) {
+  async function submitWish(e) {
     e.preventDefault();
     if (!wishForm.name.trim() || !wishForm.message.trim()) return;
-    const entry = {
+    const payload = {
       name: wishForm.name.trim(),
       side: wishForm.side,
       message: wishForm.message.trim(),
-      at: new Date().toLocaleDateString("vi-VN"),
     };
-    setWishes((prev) => [entry, ...prev]);
-    setWishForm({ name: "", side: "Nhà Trai", message: "" });
-    setWishOk("Cảm ơn bạn đã gửi lời chúc!");
-    setTimeout(() => setWishOk(""), 3500);
+    setWishSending(true);
+    try {
+      const entry = hasApi
+        ? await createWish(payload)
+        : { ...payload, at: new Date().toLocaleDateString("vi-VN") };
+      setWishes((prev) => [entry, ...prev]);
+      setWishForm({ name: "", side: "Nhà Trai", message: "" });
+      flash(setWishOk, "Cảm ơn bạn đã gửi lời chúc!");
+    } catch (err) {
+      flash(setWishOk, `Chưa gửi được lời chúc: ${err.message}`, 5000, true);
+    } finally {
+      setWishSending(false);
+    }
   }
 
-  function submitRsvp(e) {
+  async function submitRsvp(e) {
     e.preventDefault();
     if (!rsvpForm.name.trim()) return;
-    if (rsvpForm.attending === "yes" && rsvpForm.eventIds.length === 0) {
-      setRsvpOk("Vui lòng chọn ít nhất một sự kiện.");
-      setTimeout(() => setRsvpOk(""), 3000);
+    const attending = rsvpForm.attending === "yes";
+    if (attending && rsvpForm.eventIds.length === 0) {
+      flash(setRsvpOk, "Vui lòng chọn ít nhất một sự kiện.", 3000, true);
       return;
     }
-    const list = (() => {
-      try {
-        return JSON.parse(localStorage.getItem(RSVP_KEY) || "[]");
-      } catch {
-        return [];
+    setRsvpSending(true);
+    try {
+      if (hasApi) {
+        await createRsvp({
+          name: rsvpForm.name.trim(),
+          phone: rsvpForm.phone.trim(),
+          attending,
+          events: attending ? rsvpForm.eventIds : [],
+          note: rsvpForm.note.trim(),
+        });
+      } else {
+        const list = (() => {
+          try {
+            return JSON.parse(localStorage.getItem(RSVP_KEY) || "[]");
+          } catch {
+            return [];
+          }
+        })();
+        list.unshift({ ...rsvpForm, at: new Date().toISOString() });
+        localStorage.setItem(RSVP_KEY, JSON.stringify(list));
       }
-    })();
-    list.unshift({ ...rsvpForm, at: new Date().toISOString() });
-    localStorage.setItem(RSVP_KEY, JSON.stringify(list));
-    setRsvpOk(
-      rsvpForm.attending === "yes"
-        ? "Đã ghi nhận! Hẹn gặp bạn trong ngày vui."
-        : "Cảm ơn bạn đã báo tin. Hẹn gặp lại dịp khác!"
-    );
-    setTimeout(() => setRsvpOk(""), 4000);
+      flash(
+        setRsvpOk,
+        attending
+          ? "Đã ghi nhận! Hẹn gặp bạn trong ngày vui."
+          : "Cảm ơn bạn đã báo tin. Hẹn gặp lại dịp khác!",
+        4000
+      );
+    } catch (err) {
+      flash(setRsvpOk, `Chưa gửi được xác nhận: ${err.message}`, 5000, true);
+    } finally {
+      setRsvpSending(false);
+    }
   }
 
   return (
@@ -191,12 +232,21 @@ export default function Guestbook({ onOpenGift }) {
                   ))}
                 </div>
 
-                <button type="submit" className="btn btn-primary btn-block" id="wish-submit">
-                  Gửi lời chúc
+                <button
+                  type="submit"
+                  className="btn btn-primary btn-block"
+                  id="wish-submit"
+                  disabled={wishSending}
+                >
+                  {wishSending ? "Đang gửi..." : "Gửi lời chúc"}
                 </button>
                 {wishOk && (
-                  <p className="feedback" id="wish-feedback">
-                    {wishOk}
+                  <p
+                    className={`feedback${wishOk.error ? " is-error" : ""}`}
+                    id="wish-feedback"
+                    role="status"
+                  >
+                    {wishOk.text}
                   </p>
                 )}
               </form>
@@ -307,12 +357,21 @@ export default function Guestbook({ onOpenGift }) {
                   />
                 </div>
 
-                <button type="submit" className="btn btn-primary btn-block" id="rsvp-submit">
-                  Gửi xác nhận
+                <button
+                  type="submit"
+                  className="btn btn-primary btn-block"
+                  id="rsvp-submit"
+                  disabled={rsvpSending}
+                >
+                  {rsvpSending ? "Đang gửi..." : "Gửi xác nhận"}
                 </button>
                 {rsvpOk && (
-                  <p className="feedback" id="rsvp-feedback">
-                    {rsvpOk}
+                  <p
+                    className={`feedback${rsvpOk.error ? " is-error" : ""}`}
+                    id="rsvp-feedback"
+                    role="status"
+                  >
+                    {rsvpOk.text}
                   </p>
                 )}
               </form>
@@ -326,8 +385,13 @@ export default function Guestbook({ onOpenGift }) {
             <span id="wishes-count">({wishes.length})</span>
           </h3>
           <div id="wishes-list">
+            {wishes.length === 0 && (
+              <p className="wishes-empty">
+                Hãy là người đầu tiên gửi lời chúc tới hai bạn nhé!
+              </p>
+            )}
             {wishes.map((w, i) => (
-              <article className="wish-card" key={`${w.name}-${i}`}>
+              <article className="wish-card" key={w.id ?? `${w.name}-${i}`}>
                 <div className="wish-meta">
                   <strong>{w.name}</strong>
                   <span className="wish-side">{w.side}</span>

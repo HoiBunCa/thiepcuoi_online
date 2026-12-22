@@ -1386,6 +1386,23 @@ p {
   border-radius: 8px;
 }
 
+.feedback.is-error {
+  color: #9b3b22;
+  background: #fbeee8;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.wishes-empty {
+  text-align: center;
+  color: var(--ink-muted);
+  font-style: italic;
+  padding: 1rem 0 0.5rem;
+}
+
 .wishes-block {
   margin-top: 3rem;
   max-width: 40rem;
