@@ -83,7 +83,7 @@ export default function App() {
         <Story />
         <Album />
         <Events />
-        <Guestbook />
+        <Guestbook onOpenGift={() => setGiftOpen(true)} />
       </main>
 
       <Footer />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { events, guestbook } from "../data/content";
+import GiftCta from "./GiftCta";
 import { DividerSprig } from "./Icons";
 
 const WISH_KEY = "wedding-wishes";
@@ -15,7 +16,7 @@ function loadWishes() {
   return guestbook.seedWishes;
 }
 
-export default function Guestbook() {
+export default function Guestbook({ onOpenGift }) {
   const [tab, setTab] = useState("wish");
   const [wishes, setWishes] = useState(loadWishes);
   const [wishForm, setWishForm] = useState({
@@ -337,6 +338,8 @@ export default function Guestbook() {
             ))}
           </div>
         </div>
+
+        <GiftCta onOpen={onOpenGift} />
       </div>
     </section>
   );
