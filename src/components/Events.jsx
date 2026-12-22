@@ -1,6 +1,6 @@
 import { events, site } from "../data/content";
 import { canChiYear, solarToLunar } from "../utils/lunar";
-import { DividerSprig, IconHeart } from "./Icons";
+import { DividerSprig, IconHeart, IconMapPin } from "./Icons";
 import Monogram from "./Monogram";
 
 const DOWS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
@@ -116,8 +116,21 @@ export default function Events() {
           <div id="events-list">
             {events.list.map((ev) => (
               <article className="event-card" key={ev.id}>
-                <p className="event-side">{ev.side}</p>
-                <h3>{ev.title}</h3>
+                <header className="event-head">
+                  <div>
+                    <p className="event-side">{ev.side}</p>
+                    <h3>{ev.title}</h3>
+                  </div>
+                  <a
+                    className="btn btn-outline event-map-btn"
+                    href={ev.mapUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <IconMapPin />
+                    Xem bản đồ
+                  </a>
+                </header>
                 <ul className="event-meta">
                   <li>
                     {ev.time}
@@ -126,16 +139,6 @@ export default function Events() {
                   </li>
                   <li>{ev.address}</li>
                 </ul>
-                <div className="event-actions">
-                  <a
-                    className="btn btn-outline"
-                    href={ev.mapUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Xem bản đồ
-                  </a>
-                </div>
               </article>
             ))}
           </div>

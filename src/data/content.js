@@ -64,7 +64,7 @@ export const family = {
     title: "Nhà Gái",
     father: "Ông Lê Xuân Năng",
     mother: "Bà Nguyễn Thị Loan",
-    location: "Bình Lục, Hà Nam",
+    location: "Bình Sơn, Hà Nam",
   },
 };
 
@@ -124,7 +124,7 @@ export const albumFilters = [
 export const events = {
   heading: "Sự Kiện Cưới",
   subtitle:
-    "Sự hiện diện của Quý vị là niềm vinh hạnh lớn cho gia đình chúng tôi",
+    "Sự hiện diện của bạn là niềm vinh hạnh lớn cho gia đình chúng tôi",
   /**
    * Lịch "Save the Date": ngày âm lịch, năm Can Chi, ngày trái tim và
    * dòng ghi chú bên dưới đều tự tính từ `list` (theo ngày trong `time`
