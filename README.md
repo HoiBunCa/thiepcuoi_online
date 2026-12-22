@@ -76,6 +76,13 @@ Chạy song song với `npm run dev` — Vite proxy `/api` sang `127.0.0.1:8000`
 | `GET/PUT/PATCH/DELETE /api/wishes/<id>/` | — | ✓ |
 | `POST /api/rsvps/` | Gửi xác nhận | ✓ |
 | `GET/PUT/PATCH/DELETE /api/rsvps/`, `/api/rsvps/<id>/` | — | ✓ |
+| `GET /api/invitations/<mã>/` | Trả về `{code, display_name}` của mã mời (không có endpoint liệt kê) | — |
+
+### Mã mời riêng cho từng khách
+
+Tạo trong admin → **Mã mời**: nhập tên khách, lời mời trên thiệp (ví dụ "Cô Lan và gia đình"), mã (để trống sẽ tự sinh 6 ký tự).
+Link thiệp tự tạo dạng `<SITE_URL>/?code=<mã>`; mở link này, phong bì hiện lời mời thay cho `intro.defaultGuest`.
+Không có `?code=` hoặc mã sai thì giữ `defaultGuest` (vẫn hỗ trợ `?to=<tên>` ghi thẳng trên link).
 
 Khách bị giới hạn 30 lần gửi/giờ. Chạy test: `.venv/bin/python manage.py test guestbook`.
 
@@ -94,6 +101,7 @@ Khi thêm/đổi `id` sự kiện trong `src/data/content.js`, cập nhật `EVE
 | `DATABASE_URL` | Supabase → Connect → **Transaction pooler** (cổng `6543`) |
 | `DJANGO_SECRET_KEY` | chuỗi ngẫu nhiên dài |
 | `CORS_ALLOWED_ORIGINS` | domain frontend, ví dụ `https://thiepcuoi.vercel.app` |
+| `SITE_URL` | (tuỳ chọn) domain trang thiệp để tạo link mời; mặc định lấy domain đầu tiên của `CORS_ALLOWED_ORIGINS` |
 | `CORS_ALLOWED_ORIGIN_REGEXES` | (tuỳ chọn, cho preview frontend) `^https://<tên-project-frontend>-.*\.vercel\.app$` |
 
   Trên Vercel, `DEBUG` tự tắt và domain `*.vercel.app` của chính deployment được tự thêm vào `ALLOWED_HOSTS`.

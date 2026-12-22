@@ -1,7 +1,8 @@
 from django.contrib.auth import get_user_model
+from django.test import override_settings
 from rest_framework.test import APITestCase
 
-from .models import Rsvp, Wish
+from .models import Invitation, Rsvp, Wish
 
 
 class WishApiTests(APITestCase):
@@ -61,3 +62,25 @@ class RsvpApiTests(APITestCase):
     def test_unknown_event_rejected(self):
         res = self.client.post("/api/rsvps/", {"name": "C", "events": ["abc"]}, format="json")
         self.assertEqual(res.status_code, 400)
+
+
+@override_settings(SITE_URL="https://thiep.example")
+class InvitationApiTests(APITestCase):
+    def test_lookup_returns_only_greeting(self):
+        Invitation.objects.create(code="Co-Lan", guest_name="Nguyễn Thị Lan", display_name="Cô Lan và gia đình")
+        res = self.client.get("/api/invitations/CO-LAN/")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data, {"code": "co-lan", "display_name": "Cô Lan và gia đình"})
+
+    def test_greeting_falls_back_to_guest_name(self):
+        Invitation.objects.create(code="minh", guest_name="Anh Minh")
+        self.assertEqual(self.client.get("/api/invitations/minh/").data["display_name"], "Anh Minh")
+
+    def test_unknown_code_is_404_and_no_list_endpoint(self):
+        self.assertEqual(self.client.get("/api/invitations/khong-co/").status_code, 404)
+        self.assertEqual(self.client.get("/api/invitations/").status_code, 404)
+
+    def test_code_and_link_are_generated(self):
+        invitation = Invitation.objects.create(guest_name="Bác Hải")
+        self.assertRegex(invitation.code, r"^[a-z0-9]{6}$")
+        self.assertEqual(invitation.link, f"https://thiep.example/?code={invitation.code}")

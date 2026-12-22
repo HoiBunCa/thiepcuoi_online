@@ -1,10 +1,11 @@
 from django.contrib import admin
+from django.utils.html import format_html
 
-from .models import Rsvp, Wish
+from .models import Invitation, Rsvp, Wish
 
 admin.site.site_header = "Quản lý thiệp cưới"
 admin.site.site_title = "Thiệp cưới"
-admin.site.index_title = "Lời chúc & xác nhận tham dự"
+admin.site.index_title = "Lời chúc, xác nhận tham dự & mã mời"
 
 
 @admin.register(Wish)
@@ -39,3 +40,17 @@ class RsvpAdmin(admin.ModelAdmin):
     @admin.display(description="Sự kiện")
     def event_list(self, obj):
         return ", ".join(obj.event_labels) or "—"
+
+
+@admin.register(Invitation)
+class InvitationAdmin(admin.ModelAdmin):
+    list_display = ("code", "guest_name", "display_name", "open_link", "created_at")
+    search_fields = ("code", "guest_name", "display_name")
+    fields = ("guest_name", "display_name", "code", "link", "created_at")
+    readonly_fields = ("created_at",)
+
+    @admin.display(description="Link thiệp online")
+    def open_link(self, obj):
+        if not obj.link:
+            return "—"
+        return format_html('<a href="{0}" target="_blank" rel="noopener">{0}</a>', obj.link)

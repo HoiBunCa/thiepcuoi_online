@@ -1,7 +1,8 @@
-from rest_framework import permissions, viewsets
+from django.shortcuts import get_object_or_404
+from rest_framework import generics, permissions, viewsets
 
-from .models import Rsvp, Wish
-from .serializers import RsvpSerializer, WishSerializer
+from .models import Invitation, Rsvp, Wish
+from .serializers import InvitationSerializer, RsvpSerializer, WishSerializer
 
 
 class GuestPermission(permissions.BasePermission):
@@ -53,3 +54,15 @@ class WishViewSet(GuestViewSet):
 class RsvpViewSet(GuestViewSet):
     serializer_class = RsvpSerializer
     queryset = Rsvp.objects.all()
+
+
+class InvitationDetailView(generics.RetrieveAPIView):
+    """Tra mã mời từ `?code=` trên link thiệp. Không có endpoint liệt kê để tránh lộ danh sách khách."""
+
+    serializer_class = InvitationSerializer
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+    throttle_scope = "invitation-lookup"
+
+    def get_object(self):
+        return get_object_or_404(Invitation, code=self.kwargs["code"].strip().lower())

@@ -2468,6 +2468,11 @@ img[data-zoom]:focus-visible {
   font-size: 5cqw;
   line-height: 1.2;
   padding-left: 3cqw;
+  transition: opacity 0.5s var(--ease);
+}
+
+.env-guest.is-loading {
+  opacity: 0;
 }
 
 .env-invite-note {

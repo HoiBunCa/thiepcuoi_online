@@ -38,6 +38,11 @@ export async function createWish(wish) {
   );
 }
 
+/** Trả về `{ code, display_name }`, hoặc lỗi nếu mã không tồn tại. */
+export function fetchInvitation(code, options) {
+  return request(`/invitations/${encodeURIComponent(code)}/`, options);
+}
+
 export function createRsvp(rsvp) {
   return request("/rsvps/", { method: "POST", body: JSON.stringify(rsvp) });
 }

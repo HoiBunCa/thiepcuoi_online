@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { fetchInvitation, hasApi } from "../api";
 import { images, intro, site } from "../data/content";
 import useScrollLock from "../hooks/useScrollLock";
 import { Daisy, Leaf, Wildflowers } from "./Flora";
@@ -21,13 +22,32 @@ function Rings() {
   );
 }
 
+const params = new URLSearchParams(window.location.search);
+const inviteCode = hasApi ? params.get("code")?.trim() : "";
+const fallbackGuest = params.get("to")?.trim() || intro.defaultGuest;
+
+/** `null` khi đang tra mã mời; mã sai hoặc lỗi mạng thì dùng lời mời mặc định. */
+function useGuestName() {
+  const [guest, setGuest] = useState(inviteCode ? null : fallbackGuest);
+
+  useEffect(() => {
+    if (!inviteCode) return undefined;
+    const controller = new AbortController();
+    fetchInvitation(inviteCode, { signal: controller.signal })
+      .then((data) => setGuest(data?.display_name?.trim() || fallbackGuest))
+      .catch((err) => {
+        if (err.name !== "AbortError") setGuest(fallbackGuest);
+      });
+    return () => controller.abort();
+  }, []);
+
+  return guest;
+}
+
 export default function Intro({ onOpen }) {
   const [phase, setPhase] = useState("closed");
   const buttonRef = useRef(null);
-  const guest = useMemo(
-    () => new URLSearchParams(window.location.search).get("to")?.trim() || intro.defaultGuest,
-    [],
-  );
+  const guest = useGuestName();
   useScrollLock(phase !== "done");
 
   useEffect(() => {
@@ -79,7 +99,9 @@ export default function Intro({ onOpen }) {
 
           <div className="env-invite">
             <p className="env-invite-label">{intro.inviteLabel}</p>
-            <p className="env-guest">{guest}</p>
+            <p className={`env-guest${guest === null ? " is-loading" : ""}`} aria-busy={guest === null}>
+              {guest ?? "\u00a0"}
+            </p>
             <p className="env-invite-note">{intro.inviteNote}</p>
           </div>
 

@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import EVENT_LABELS, Rsvp, Wish
+from .models import EVENT_LABELS, Invitation, Rsvp, Wish
 
 
 def is_staff_request(serializer):
@@ -28,6 +28,16 @@ class WishSerializer(serializers.ModelSerializer):
         if not value:
             raise serializers.ValidationError("Lời chúc không được để trống.")
         return value
+
+
+class InvitationSerializer(serializers.ModelSerializer):
+    """Chỉ trả về phần khách thấy trên phong bì."""
+
+    display_name = serializers.CharField(source="greeting", read_only=True)
+
+    class Meta:
+        model = Invitation
+        fields = ["code", "display_name"]
 
 
 class RsvpSerializer(serializers.ModelSerializer):

@@ -128,6 +128,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 CORS_ALLOWED_ORIGINS = env_list(
     "CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
 )
+# Domain trang thiệp (frontend), dùng để tạo link mời; mặc định lấy origin đầu tiên của CORS.
+SITE_URL = os.environ.get("SITE_URL", CORS_ALLOWED_ORIGINS[0] if CORS_ALLOWED_ORIGINS else "").rstrip("/")
 # Ví dụ cho preview deploy của Vercel: ^https://thiepcuoi-online-.*\.vercel\.app$
 CORS_ALLOWED_ORIGIN_REGEXES = env_list("CORS_ALLOWED_ORIGIN_REGEXES")
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS") + [f"https://{host}" for host in VERCEL_HOSTS]
@@ -143,5 +145,5 @@ REST_FRAMEWORK = {
         "rest_framework.authentication.BasicAuthentication",
     ],
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"guest-submit": "30/hour"},
+    "DEFAULT_THROTTLE_RATES": {"guest-submit": "30/hour", "invitation-lookup": "120/hour"},
 }

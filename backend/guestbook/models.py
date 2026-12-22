@@ -1,3 +1,8 @@
+import secrets
+import string
+
+from django.conf import settings
+from django.core.validators import RegexValidator
 from django.db import models
 
 # Khớp với `events.list[].id` trong src/data/content.js của frontend.
@@ -53,3 +58,61 @@ class Rsvp(models.Model):
     @property
     def event_labels(self):
         return [EVENT_LABELS.get(event_id, event_id) for event_id in self.events]
+
+
+CODE_ALPHABET = string.ascii_lowercase + string.digits
+CODE_LENGTH = 6
+
+
+def generate_code():
+    while True:
+        code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(CODE_LENGTH))
+        if not Invitation.objects.filter(code=code).exists():
+            return code
+
+
+class Invitation(models.Model):
+    """Mã mời riêng cho từng khách: thiệp mở bằng `?code=<mã>` sẽ hiện `display_name` ở phong bì."""
+
+    code = models.CharField(
+        "Mã mời",
+        max_length=32,
+        unique=True,
+        blank=True,
+        validators=[
+            RegexValidator(r"^[a-z0-9-]+$", "Chỉ dùng chữ thường không dấu, số và dấu gạch ngang.")
+        ],
+        help_text="Để trống để tự tạo mã ngẫu nhiên 6 ký tự.",
+    )
+    guest_name = models.CharField("Tên khách", max_length=100)
+    display_name = models.CharField(
+        "Lời mời trên thiệp",
+        max_length=100,
+        blank=True,
+        help_text='Hiện ở dòng "Thân mời", ví dụ "Cô Lan và gia đình". Để trống thì dùng tên khách.',
+    )
+    link = models.URLField(
+        "Link thiệp online",
+        max_length=300,
+        blank=True,
+        help_text="Để trống để tự tạo từ SITE_URL và mã mời.",
+    )
+    created_at = models.DateTimeField("Tạo lúc", auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Mã mời"
+        verbose_name_plural = "Mã mời"
+
+    def __str__(self):
+        return f"{self.code} – {self.guest_name}"
+
+    @property
+    def greeting(self):
+        return self.display_name or self.guest_name
+
+    def save(self, *args, **kwargs):
+        self.code = self.code.strip().lower() or generate_code()
+        if not self.link and settings.SITE_URL:
+            self.link = f"{settings.SITE_URL}/?code={self.code}"
+        super().save(*args, **kwargs)
