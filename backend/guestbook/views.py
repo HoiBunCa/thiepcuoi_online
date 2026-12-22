@@ -39,7 +39,13 @@ class WishViewSet(GuestViewSet):
 
     def get_queryset(self):
         queryset = Wish.objects.all()
-        if not self.request.user.is_staff:
+        # Trang thiệp dùng chung cookie với admin, nên danh sách mặc định luôn chỉ
+        # gồm lời chúc đang hiển thị; admin muốn xem cả lời chúc ẩn thì thêm ?include_hidden=1.
+        include_hidden = (
+            self.request.user.is_staff
+            and (self.action != "list" or self.request.query_params.get("include_hidden") == "1")
+        )
+        if not include_hidden:
             queryset = queryset.filter(is_visible=True)
         return queryset
 

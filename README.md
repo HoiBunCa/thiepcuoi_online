@@ -65,7 +65,7 @@ Chạy song song với `npm run dev` — Vite proxy `/api` sang `127.0.0.1:8000`
 
 | Endpoint | Khách | Admin (`is_staff`) |
 | --- | --- | --- |
-| `GET /api/wishes/` | Xem lời chúc đang hiển thị | Xem tất cả |
+| `GET /api/wishes/` | Xem lời chúc đang hiển thị | Thêm `?include_hidden=1` để xem cả lời chúc ẩn |
 | `POST /api/wishes/` | Gửi lời chúc | ✓ |
 | `GET/PUT/PATCH/DELETE /api/wishes/<id>/` | — | ✓ |
 | `POST /api/rsvps/` | Gửi xác nhận | ✓ |

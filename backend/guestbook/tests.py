@@ -31,7 +31,9 @@ class WishApiTests(APITestCase):
         res = self.client.patch(f"/api/wishes/{wish.id}/", {"is_visible": False}, format="json")
         self.assertEqual(res.status_code, 200)
         self.assertFalse(res.data["is_visible"])
-        self.assertEqual(len(self.client.get("/api/wishes/").data), 1)
+        self.assertEqual(len(self.client.get("/api/wishes/").data), 0)
+        self.assertEqual(len(self.client.get("/api/wishes/?include_hidden=1").data), 1)
+        self.assertEqual(self.client.get(f"/api/wishes/{wish.id}/").status_code, 200)
         self.assertEqual(self.client.delete(f"/api/wishes/{wish.id}/").status_code, 204)
 
 
