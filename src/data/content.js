@@ -80,7 +80,7 @@ export const family = {
     title: "Nhà Gái",
     father: "Ông Lê Xuân Năng",
     mother: "Bà Nguyễn Thị Loan",
-    location: "Bình Sơn, Hà Nam",
+    location: "Bình Sơn, Ninh Bình",
   },
 };
 
@@ -93,7 +93,7 @@ export const coupleBios = {
   bride: {
     role: "Cô dâu",
     name: "Kiều Trang",
-    bio: "Cô gái dịu dàng đến từ Hà Nam, mang nét ấm áp trong nụ cười và sự tinh tế trong từng khoảnh khắc nhỏ. Kiều Trang tin rằng mọi chuyến đi đều trở nên trọn vẹn hơn khi có người đồng hành đúng nhịp.",
+    bio: "Cô gái dịu dàng đến từ Ninh Bình, mang nét ấm áp trong nụ cười và sự tinh tế trong từng khoảnh khắc nhỏ. Kiều Trang tin rằng mọi chuyến đi đều trở nên trọn vẹn hơn khi có người đồng hành đúng nhịp.",
   },
 };
 
@@ -153,7 +153,7 @@ export const events = {
   list: [
     {
       id: "com-than-mat-gai",
-      side: "Nhà Gái · Bình Sơn - Hà Nam",
+      side: "Nhà Gái · Bình Sơn - Ninh Bình",
       title: "Bữa Cơm Thân Mật — Nhà Gái",
       short: "Cơm Thân Mật Nhà Gái",
       time: "16:00 · Thứ Bảy, 16/01/2027",
@@ -163,7 +163,7 @@ export const events = {
     },
     {
       id: "vu-quy",
-      side: "Nhà Gái · Bình Lục - Hà Nam",
+      side: "Nhà Gái · Bình Sơn - Ninh Bình",
       title: "Lễ Vu Quy",
       short: "Lễ Vu Quy",
       time: "07:30 · Thứ Bảy, 12/12/2026",
