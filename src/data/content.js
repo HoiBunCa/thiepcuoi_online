@@ -24,6 +24,22 @@ export const site = {
   musicUrl: "/music/Westlife-MyLove.mp3", // ví dụ: "/music/wedding.mp3" — để trống thì nút nhạc chỉ toggle UI
 };
 
+/**
+ * Màn phong thư mở đầu. Gửi link cá nhân hoá tên khách bằng ?to=…
+ * ví dụ: https://ten-mien.vn/?to=Anh%20Minh%20%26%20ng%C6%B0%E1%BB%9Di%20th%C6%B0%C6%A1ng
+ */
+export const intro = {
+  kicker: "Một lá thư nhỏ · Một ngày thật to",
+  cardKicker: "We are getting married",
+  cardDate: "17 . 01 . 2027",
+  inviteLabel: "Thân mời:",
+  defaultGuest: "Bạn và người thương",
+  inviteNote: "Đến dự ngày vui của chúng mình.",
+  stampLabel: "Love letter",
+  button: "Mở lá thư của chúng mình",
+  footnote: "Có những niềm vui, chỉ trọn vẹn khi có bạn.",
+};
+
 export const images = {
   /** Hero carousel (ảnh mở đầu) */
   hero: [

@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import GiftModal from "./components/GiftModal";
 import Guestbook from "./components/Guestbook";
 import Hero from "./components/Hero";
+import Intro from "./components/Intro";
 import Lightbox from "./components/Lightbox";
 import Nav from "./components/Nav";
 import QuickActions from "./components/QuickActions";
@@ -109,6 +110,7 @@ export default function App() {
       <GiftModal open={giftOpen} onClose={() => setGiftOpen(false)} />
 
       <Lightbox />
+      <Intro onOpen={() => audioRef.current?.play().catch(() => {})} />
       <CursorEffects />
 
       {site.musicUrl ? (

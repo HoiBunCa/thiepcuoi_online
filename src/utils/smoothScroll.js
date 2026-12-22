@@ -27,6 +27,7 @@ export function initSmoothScroll() {
     wheelMultiplier: 0.95,
     allowNestedScroll: true,
   });
+  if (lockCount > 0) lenis.stop();
   document.addEventListener("click", onAnchorClick);
   return () => {
     document.removeEventListener("click", onAnchorClick);
