@@ -437,7 +437,7 @@ p {
   max-width: var(--container);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 0.92fr 1.08fr;
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: center;
   border: 1px solid var(--border-arch);
@@ -543,6 +543,11 @@ p {
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
+}
+
+/* Giới hạn theo chiều cao màn hình để cả khung ảnh và nút chuyển ảnh vẫn nằm gọn trong màn đầu. */
+.hero-media .arch-frame {
+  width: min(100%, 28rem, calc((100svh - 15rem) * 0.75));
 }
 
 .arch-frame {
@@ -2079,6 +2084,10 @@ img[data-zoom]:focus-visible {
 
   .arch-frame {
     width: min(100%, 18rem);
+  }
+
+  .hero-media .arch-frame {
+    width: min(100%, 24rem);
   }
 
   .couple-portraits {
