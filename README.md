@@ -45,14 +45,20 @@ musicUrl: "/music/wedding.mp3",
 - Có `VITE_API_URL` (mặc định `/api` khi `npm run dev`, xem `.env.development`): gửi về backend Django.
 - Không đặt `VITE_API_URL`: lưu trên trình duyệt (`localStorage`) như bản demo.
 
-## Backend (Django + SQLite)
+## Backend (Django + Supabase Postgres)
 
 Thư mục `backend/` — API CRUD cho lời chúc & xác nhận tham dự, quản lý qua Django admin.
+
+Database: đặt `DATABASE_URL` (connection string **Session pooler** của Supabase, mục Project → Connect)
+trong `backend/.env` — xem `backend/.env.example`. Không đặt thì dùng SQLite `backend/db.sqlite3`.
+Sau mỗi `migrate`, backend tự bật Row Level Security cho các bảng trong schema `public`
+để Supabase Data API (anon key) không đọc/ghi được dữ liệu; Django vẫn truy cập bình thường.
 
 ```bash
 cd backend
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+cp .env.example .env                          # điền DATABASE_URL của Supabase
 .venv/bin/python manage.py migrate
 .venv/bin/python manage.py createsuperuser   # tạo tài khoản admin
 .venv/bin/python manage.py runserver          # http://127.0.0.1:8000
@@ -77,9 +83,51 @@ Khi thêm/đổi `id` sự kiện trong `src/data/content.js`, cập nhật `EVE
 
 ### Deploy
 
-Biến môi trường cho backend: `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS=api.example.com`,
-`CORS_ALLOWED_ORIGINS=https://thiep.example.com`, (tuỳ chọn) `DJANGO_DB_PATH`.
-Build frontend với `VITE_API_URL=https://api.example.com/api npm run build`.
+**Frontend — Vercel** (tự build khi push GitHub; thư mục `backend/` bị bỏ qua nhờ `.vercelignore`):
+
+- Project Settings → Environment Variables: `VITE_API_URL=https://<domain-backend>/api`
+  (chọn cả Production và Preview). Biến này được gắn lúc build — đổi xong phải Redeploy.
+- Không đặt biến này thì trang vẫn chạy nhưng lời chúc/RSVP chỉ lưu trên trình duyệt khách.
+
+**Backend — PythonAnywhere** (cần tài khoản trả phí: tài khoản miễn phí chặn kết nối ra ngoài tới Postgres của Supabase).
+
+Cài đặt lần đầu:
+
+1. Bash console:
+   ```bash
+   git clone https://github.com/HoiBunCa/thiepcuoi_online.git
+   cd thiepcuoi_online/backend
+   python3.10 -m venv .venv
+   .venv/bin/pip install -r requirements.txt
+   cp .env.example .env    # điền DATABASE_URL và các biến production (bỏ dấu # đầu dòng)
+   .venv/bin/python manage.py migrate
+   .venv/bin/python manage.py collectstatic --noinput
+   .venv/bin/python manage.py createsuperuser
+   ```
+2. Tab **Web** → Add a new web app → **Manual configuration** → **Python 3.10**.
+   - Virtualenv: `/home/<username>/thiepcuoi_online/backend/.venv`
+   - Source code: `/home/<username>/thiepcuoi_online/backend`
+   - Mở "WSGI configuration file", thay toàn bộ bằng nội dung `backend/pythonanywhere_wsgi.example.py` rồi điền giá trị thật.
+   - Bấm **Reload**. Admin: `https://<username>.pythonanywhere.com/admin/`.
+3. Trên Vercel đặt `VITE_API_URL=https://<username>.pythonanywhere.com/api` rồi Redeploy.
+
+Mỗi lần push code backend mới: mở Bash console và chạy
+
+```bash
+bash ~/thiepcuoi_online/backend/deploy_pythonanywhere.sh
+```
+
+(pull code, cài thư viện, migrate, collectstatic và reload web app). File `backend/.env` trên server không bị ghi đè khi pull.
+
+Chuyển dữ liệu đang có trong SQLite local lên Supabase (chạy trên máy, trước khi tạo `.env`):
+
+```bash
+.venv/bin/python manage.py dumpdata guestbook -o guestbook-data.json
+DATABASE_URL="<connection string Supabase>" .venv/bin/python manage.py migrate
+DATABASE_URL="<connection string Supabase>" .venv/bin/python manage.py loaddata guestbook-data.json
+```
+
+Tài khoản miễn phí: vào tab Web bấm "Run until 3 months from today" trước khi hết hạn để web app không bị tắt.
 
 ## Build
 
