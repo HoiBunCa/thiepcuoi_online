@@ -2487,3 +2487,178 @@ img[data-zoom]:focus-visible {
     transition: none !important;
   }
 }
+
+/* ---------- Side flora ---------- */
+.side-flora {
+  display: none;
+}
+
+/* Chỉ hiện khi lề hai bên đủ rộng để dây hoa không đè lên nội dung. */
+@media (min-width: 1320px) {
+  .side-flora {
+    --flora-w: min(calc((100vw - var(--container)) / 2 - 1.5rem), 190px);
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .side-flora-vine {
+    position: absolute;
+    width: auto;
+    height: min(84vh, calc(var(--flora-w) * 4.05));
+    opacity: 0.88;
+    animation: flora-sway 9s ease-in-out infinite alternate;
+  }
+
+  .side-flora-vine.is-left {
+    left: 0.75rem;
+    bottom: -0.5rem;
+    transform-origin: 30% 100%;
+  }
+
+  .side-flora-vine.is-right {
+    right: 0.75rem;
+    top: 4.75rem;
+    rotate: 180deg;
+    transform-origin: 50% 50%;
+    animation-delay: -4s;
+  }
+
+  .side-flora-vine.is-left-alt,
+  .side-flora-vine.is-right-alt {
+    height: min(58vh, calc(var(--flora-w) * 2.9));
+    opacity: 0.7;
+    transform-origin: 50% 50%;
+  }
+
+  .side-flora-vine.is-left-alt {
+    left: 2.25rem;
+    top: 4.75rem;
+    rotate: 180deg;
+    scale: -1 1;
+    animation-delay: -6s;
+  }
+
+  .side-flora-vine.is-right-alt {
+    right: 2.25rem;
+    bottom: -0.5rem;
+    scale: -1 1;
+    animation-delay: -2s;
+  }
+
+  .side-bouquet {
+    position: absolute;
+    width: min(calc(var(--flora-w) * 0.95), 190px);
+    height: auto;
+    translate: 0 -50%;
+    animation: flora-sway 10s ease-in-out infinite alternate;
+  }
+
+  .side-bouquet.is-left {
+    left: 0;
+    top: 46%;
+  }
+
+  .side-bouquet.is-right {
+    right: 0;
+    top: 58%;
+    scale: -1 1;
+    animation-delay: -5s;
+  }
+
+  .blossom-lane {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc(var(--flora-w) + 1rem);
+    overflow: hidden;
+  }
+
+  .blossom-lane.is-left {
+    left: 0;
+  }
+
+  .blossom-lane.is-right {
+    right: 0;
+  }
+
+  .blossom {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--s);
+    opacity: 0.85;
+    animation: blossom-fall var(--t) linear var(--d) infinite;
+  }
+
+  .blossom svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .corner-bloom {
+    position: absolute;
+    width: min(calc(var(--flora-w) * 1.1), 210px);
+    height: auto;
+    animation: flora-sway 8s ease-in-out infinite alternate;
+  }
+
+  .corner-bloom.is-tl {
+    top: 4.25rem;
+    left: -0.5rem;
+  }
+
+  .corner-bloom.is-tr {
+    top: 4.25rem;
+    right: -0.5rem;
+    scale: -1 1;
+    animation-delay: -2s;
+  }
+
+  .corner-bloom.is-bl {
+    bottom: -0.5rem;
+    left: -0.5rem;
+    scale: 1 -1;
+    animation-delay: -5s;
+  }
+
+  .corner-bloom.is-br {
+    bottom: -0.5rem;
+    right: -0.5rem;
+    scale: -1 -1;
+    animation-delay: -7s;
+  }
+}
+
+@keyframes blossom-fall {
+  from {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--drift), 50vh, 0) rotate(calc(var(--spin) / 2));
+  }
+  to {
+    transform: translate3d(calc(var(--drift) * -0.5), 108vh, 0) rotate(var(--spin));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-flora-vine,
+  .side-bouquet,
+  .corner-bloom {
+    animation: none;
+  }
+
+  .blossom-lane {
+    display: none;
+  }
+}
+
+@media print {
+  .side-flora {
+    display: none;
+  }
+}

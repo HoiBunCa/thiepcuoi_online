@@ -4,6 +4,7 @@ import Couple from "./components/Couple";
 import CursorEffects from "./components/CursorEffects";
 import Events from "./components/Events";
 import FloatingDock from "./components/FloatingDock";
+import { CornerBloom, FallingBlossoms, FloralVine, SideBouquet } from "./components/Flora";
 import Footer from "./components/Footer";
 import GiftModal from "./components/GiftModal";
 import Guestbook from "./components/Guestbook";
@@ -100,6 +101,20 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <div className="side-flora" aria-hidden>
+        <FloralVine className="side-flora-vine is-left" />
+        <FloralVine className="side-flora-vine is-right" />
+        <FloralVine className="side-flora-vine is-left-alt" />
+        <FloralVine className="side-flora-vine is-right-alt" />
+        <FallingBlossoms className="blossom-lane is-left" seed={7} />
+        <FallingBlossoms className="blossom-lane is-right" seed={23} />
+        <SideBouquet className="side-bouquet is-left" />
+        <SideBouquet className="side-bouquet is-right" />
+        {["tl", "tr", "bl", "br"].map((corner) => (
+          <CornerBloom key={corner} className={`corner-bloom is-${corner}`} />
+        ))}
+      </div>
 
       <FloatingDock
         musicOn={musicOn}
