@@ -103,19 +103,19 @@ export default function App() {
 
       <Footer />
 
-      <div className="side-flora" aria-hidden>
-        <FloralVine className="side-flora-vine is-left" />
-        <FloralVine className="side-flora-vine is-right" />
-        <FloralVine className="side-flora-vine is-left-alt" />
-        <FloralVine className="side-flora-vine is-right-alt" />
-        <FallingBlossoms className="blossom-lane is-left" seed={7} />
-        <FallingBlossoms className="blossom-lane is-right" seed={23} />
-        <SideBouquet className="side-bouquet is-left" />
-        <SideBouquet className="side-bouquet is-right" />
-        {["tl", "tr", "bl", "br"].map((corner) => (
-          <CornerBloom key={corner} className={`corner-bloom is-${corner}`} />
-        ))}
-      </div>
+{/*       <div className="side-flora" aria-hidden> */}
+{/*         <FloralVine className="side-flora-vine is-left" /> */}
+{/*         <FloralVine className="side-flora-vine is-right" /> */}
+{/*         <FloralVine className="side-flora-vine is-left-alt" /> */}
+{/*         <FloralVine className="side-flora-vine is-right-alt" /> */}
+{/*         <FallingBlossoms className="blossom-lane is-left" seed={7} /> */}
+{/*         <FallingBlossoms className="blossom-lane is-right" seed={23} /> */}
+{/*         <SideBouquet className="side-bouquet is-left" /> */}
+{/*         <SideBouquet className="side-bouquet is-right" /> */}
+{/*         {["tl", "tr", "bl", "br"].map((corner) => ( */}
+{/*           <CornerBloom key={corner} className={`corner-bloom is-${corner}`} /> */}
+{/*         ))} */}
+{/*       </div> */}
 
       <Snowfall />
 
